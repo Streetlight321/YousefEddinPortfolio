@@ -633,3 +633,44 @@
   font-style: italic;
   line-height: 1.5;
 }
+
+/* ---------- In-post table ---------- */
+.blog-table-wrap {
+  overflow-x: auto;
+  margin: 1.6rem 0;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.blog-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+  font-size: 0.95rem;
+  background: var(--panel);
+}
+.blog-table th,
+.blog-table td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  vertical-align: top;
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(108, 99, 255, 0.14);
+}
+.blog-table thead th {
+  background: rgba(108, 99, 255, 0.08);
+  color: var(--brand);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--brand);
+}
+.blog-table tbody th {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.blog-table tbody tr:last-child th,
+.blog-table tbody tr:last-child td {
+  border-bottom: none;
+}

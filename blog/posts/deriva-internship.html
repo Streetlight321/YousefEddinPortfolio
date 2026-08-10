@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Internship at Deriva Energy</title>
+  <link rel="icon" type="image/png" href="../../Me.png">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+  <meta name="description" content="What I actually did during my data internship at Deriva Energy — automating data quality on Databricks with PySpark, the medallion pattern, and the lessons corporate coding taught me." />
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand__title">
+          <a href="../../index.html" class="brand__link">Yousef Eddin</a>
+        </h1>
+        <p class="brand__tagline">Data Scientist &amp; Analyst</p>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../projects.html">Projects</a></li>
+          <li><a href="../index.html" aria-current="page">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="header-icon" href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21h-4V9z"/></svg>
+        </a>
+        <a class="header-icon" href="mailto:Yousef.Eddin123@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a class="btn btn--sm btn--ghost" href="../../Yousef_Résumé.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="post-heading">
+      <div class="container">
+
+        <a href="../index.html" class="blog-back-link" data-reveal>&larr; Back to Blog</a>
+
+        <article class="blog-article">
+
+          <div class="blog-post-header" data-reveal>
+            <h2 id="post-heading">My Internship at Deriva Energy</h2>
+            <p class="blog-date">Published 8/10/2026</p>
+            <div class="blog-tags">
+              <span>Data Engineering</span>
+              <span>Databricks</span>
+              <span>Renewables</span>
+            </div>
+          </div>
+
+          <div class="blog-article__intro" data-reveal>
+            <p>My title said "data analyst intern." What I actually did was data engineering, and it turned out to be some of the most useful work I've done so far. I spent the summer inside Databricks, writing PySpark, wrangling Git, and building a real pipeline that a real stakeholder depends on.</p>
+            <p>This is the honest version, the technical wins, the corporate culture I wasn't ready for, and what I think it means for where I'm headed.</p>
+          </div>
+
+          <section class="advice-section" data-reveal>
+            <div class="advice-section__head">
+              <span class="advice-section__number">01</span>
+              <h3 class="advice-section__title">Who is Deriva Energy?</h3>
+            </div>
+            <p>Deriva is a renewable energy company that specializes in generating and selling power, specifically solar and wind. They manage the sites themselves and then either sell a site as a whole or sell it per megawatt. It's a real business built on top of physical assets producing electricity, which means the data behind those assets has to actually be trustworthy. That last part is where I came in.</p>
+          </section>
+
+          <section class="advice-section" data-reveal>
+            <div class="advice-section__head">
+              <span class="advice-section__number">02</span>
+              <h3 class="advice-section__title">What I actually did</h3>
+            </div>
+            <p>On paper I was a data analyst. In practice I was doing data engineering, and I'm glad I was. I got a lot of hands-on time with <strong>Databricks</strong>, <strong>Git</strong>, and <strong>PySpark</strong>, the kind of tooling that's hard to appreciate from a classroom.</p>
+            <p>Databricks is an extremely common data platform where businesses host a front end for their databases, run transformations, and build pipelines. From my seat it was where all the engineering happened, and I picked up a set of best practices that stuck with me:</p>
+            <ul class="styled-list">
+              <li class="styled-list__item"><strong>The medallion structure.</strong> Raw data lands as <em>bronze</em>, gets transformed into <em>silver</em>, and ends up completely clean as <em>gold</em>. Each layer has a clear job.</li>
+              <li class="styled-list__item"><strong>DevOps for data.</strong> Writing tests for your code and using Git for version control and CI/CD, not just shipping notebooks and hoping.</li>
+              <li class="styled-list__item"><strong>Streaming over batching.</strong> Let data update as it changes instead of waiting a full day to reprocess everything at once.</li>
+            </ul>
+          </section>
+
+          <section class="advice-section" data-reveal>
+            <div class="advice-section__head">
+              <span class="advice-section__number">03</span>
+              <h3 class="advice-section__title">The people</h3>
+            </div>
+            <p>My managers were genuinely great. Kurt is one of the chillest, most experienced people I've worked with, sincere and straight to the point. John is a laid-back guy who's big on hiking and growing things. Both of them are gifted, kind analysts, and having managers like that early in your career makes a real difference.</p>
+            <p>The team itself is small, only about twelve people in the whole GitHub org. And here's the honest part: corporate coding culture is real, and I learned that the hard way. I once opened a simple, well-intentioned pull request. It didn't land well; someone felt protective of their code, it escalated to the team lead, and my Git access got pulled. It was a big, uncomfortable stink for a couple of days. Then the lead apologized, we talked it through, and everything got sorted out. It stung, but it taught me something no course ever would.</p>
+            <aside class="callout callout--brand">
+              <p><strong>Lesson:</strong> Don't just pull-request people. Some folks are protective of their code, and you can't tell who from the outside. Communicate first, then contribute.</p>
+            </aside>
+          </section>
+
+          <section class="advice-section" data-reveal>
+            <div class="advice-section__head">
+              <span class="advice-section__number">04</span>
+              <h3 class="advice-section__title">My capstone: automating data quality</h3>
+            </div>
+            <p>To understand the project, you have to understand how Deriva stores its data. There's <strong>site-level</strong> data (the site as a whole) and <strong>unit-level</strong> data. Sites can have <em>outages</em>, where they can't produce power, and <em>communication failures</em>, where the site and the database stop talking to each other.</p>
+            <p>Deriva <strong>cannot</strong> just ignore these problems. Left unfixed, bad data slowly corrupts everything downstream, lending decisions, PPAs, the works. My job was to catch these imperfections programmatically before they poisoned anything.</p>
+
+            <div class="advice-subsection">
+              <h4 class="advice-subsection__title"><span class="advice-subsection__number">4.1</span> How I built it</h4>
+            </div>
+            <p>I created a GitHub repository for version control and connected it to Databricks for CI/CD. Then I started coding. My first instinct was Pandas, but the volume made that a non-starter, roughly <strong>18,850 data points every single day</strong>. So I switched to PySpark and wrote the logic for three data-quality checks: zero generation (outage), long curtailment, and flatlines (comms outage).</p>
+
+            <div class="blog-table-wrap">
+              <table class="blog-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Flag</th>
+                    <th scope="col">What it means</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Zero Generation</th>
+                    <td>The asset reports zero energy while conditions say it should be generating, not curtailed, resource above cut-in, and hardware available.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Flatline</th>
+                    <td>The energy reading is identical to the previous interval under generating conditions, suggesting a stuck or stale sensor rather than real output. Readings stuck at zero are excluded, those count as zero generation, not flatline, and curtailment state doesn't gate the check. Both pipelines now share these semantics; wind previously double-flagged stuck-at-zero readings and suppressed flatline during curtailment.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Long Curtailment</th>
+                    <td>Curtailment has been continuously active beyond an allowed duration.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Once the checks were written, the rest was implementing the pipeline on the medallion pattern. I took the raw <em>bronze</em> data down to <em>silver</em> by transforming a handful of columns, dropping the separate year, month, hour, and minute columns and consolidating them, then applied the checks. Finally I surfaced the <em>gold</em> data in a single dashboard plus an auto-updating Excel workflow for the stakeholder (John).</p>
+            <aside class="callout callout--brand">
+              <p><strong>The result:</strong> a working, version-controlled pipeline that flags outages and comms failures automatically, so nobody has to babysit 18,850 data points a day by hand.</p>
+            </aside>
+          </section>
+
+          <section class="final-thought" data-reveal>
+            <h3 class="final-thought__title">Lessons Learned</h3>
+            <ul class="final-thought__list">
+              <li>Corporate coding culture is real. Don't just open pull requests on people, some are protective of their code. Communicate first.</li>
+              <li>Data engineering and DevOps are genuinely cool, and might be exactly what I want to do long term.</li>
+              <li>Renewables could be the industry for me.</li>
+              <li>There is <em>so</em> much bad code out there. If you're starting your career, you can get a lot of value just from finding easy wins, just remember to communicate before you pull-request them.</li>
+            </ul>
+            <p class="final-thought__signoff">Great managers, real engineering, one hard lesson. Summer well spent.</p>
+          </section>
+
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer__contact">
+        <a href="mailto:Yousef.Eddin123@gmail.com" aria-label="Email">✉ Yousef.Eddin123@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener" aria-label="LinkedIn">in/ yeddin</a>
+        <a href="tel:17044941541" aria-label="Phone">(704) 494-1541</a>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> <strong>Yousef Eddin</strong> · Built with vanilla HTML &amp; CSS</p>
+    </div>
+  </footer>
+
+  <script src="../../site.js" defer></script>
+</body>
+</html>
