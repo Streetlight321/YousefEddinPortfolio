@@ -83,6 +83,69 @@
     select(0);
   }
 
+  /* ---------- Raw data table ---------- */
+  const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
+  const COLUMNS = [
+    { key: 'rank', label: 'Rank', fmt: String },
+    { key: 'state', label: 'State', fmt: String },
+    { key: 'mean', label: 'Mean salary', fmt: usd },
+    { key: 'median', label: 'Median salary', fmt: usd },
+    { key: 'cli', label: 'Cost of living', fmt: (v) => v.toFixed(1) },
+    { key: 'happiness', label: 'Happiness', fmt: (v) => v.toFixed(1) },
+    { key: 'adjusted', label: 'Adjusted salary', fmt: usd },
+    { key: 'score', label: 'Overall score', fmt: (v) => v.toFixed(1) }
+  ];
+
+  function renderTable(rows) {
+    rows = rows.map((r, i) => Object.assign({ rank: i + 1 }, r));  // exported best-score first
+    const table = $('ff-table');
+    const headRow = table.tHead.rows[0];
+    const body = table.tBodies[0];
+    const sort = { key: 'rank', dir: 1 };
+
+    const ths = COLUMNS.map((col) => {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ff-table__sort';
+      btn.textContent = col.label;
+      btn.addEventListener('click', () => {
+        // Text sorts A→Z first; numbers sort high→low first, except rank.
+        const first = col.key === 'state' || col.key === 'rank' ? 1 : -1;
+        sort.dir = sort.key === col.key ? -sort.dir : first;
+        sort.key = col.key;
+        draw();
+      });
+      th.appendChild(btn);
+      headRow.appendChild(th);
+      return th;
+    });
+
+    function draw() {
+      const k = sort.key;
+      const sorted = rows.slice().sort((a, b) =>
+        (typeof a[k] === 'string' ? a[k].localeCompare(b[k]) : a[k] - b[k]) * sort.dir);
+      body.replaceChildren(...sorted.map((r) => {
+        const tr = document.createElement('tr');
+        COLUMNS.forEach((col) => {
+          const cell = document.createElement(col.key === 'state' ? 'th' : 'td');
+          if (col.key === 'state') cell.scope = 'row';
+          cell.textContent = col.fmt(r[col.key]);
+          tr.appendChild(cell);
+        });
+        return tr;
+      }));
+      ths.forEach((th, i) => {
+        if (COLUMNS[i].key === k) th.setAttribute('aria-sort', sort.dir === 1 ? 'ascending' : 'descending');
+        else th.removeAttribute('aria-sort');
+      });
+    }
+
+    draw();
+    $('ff-data').hidden = false;
+  }
+
   function boot() {
     const data = window.FirefightingData;
     if (!data || typeof Plotly === 'undefined') {
@@ -92,6 +155,7 @@
 
     fill(data);
     renderKpis(data.kpis);
+    if (data.table) renderTable(data.table);
     $('ff-body').hidden = false;  // charts must be visible before Plotly measures them
 
     const figs = data.figures;
