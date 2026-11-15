@@ -84,6 +84,32 @@
 
           <article class="card card--featured" data-reveal>
             <div class="card__head">
+              <h3>U.S. Power Grid Intelligence Platform</h3>
+            </div>
+            <p class="card__blurb">
+              Production-style electricity analytics platform using EIA data, medallion architecture,
+              Supabase, automated pipelines, forecast analysis, and interactive visualization.
+            </p>
+            <ul class="card__bullets">
+              <li><strong>Problem:</strong> Hourly grid data arrives late, gets revised, and means nothing raw.</li>
+              <li><strong>Approach:</strong> Bronze → Silver → Gold in Supabase, refreshed hourly by GitHub Actions with a 48-hour lookback so revisions are picked up.</li>
+              <li><strong>Outcome:</strong> An interactive dashboard covering demand shape, day-ahead forecast accuracy, and grid balance per balancing authority.</li>
+            </ul>
+            <div class="card__links">
+              <a class="btn btn--sm" href="./energy-dashboard/index.html">View dashboard</a>
+              <a class="btn btn--sm btn--ghost" href="https://github.com/Streetlight321/energy_demand" target="_blank" rel="noopener">Source</a>
+            </div>
+            <div class="card__meta">
+              <span>Python</span>
+              <span>Supabase</span>
+              <span>Medallion</span>
+              <span>GitHub Actions</span>
+              <span>Plotly</span>
+            </div>
+          </article>
+
+          <article class="card card--featured" data-reveal>
+            <div class="card__head">
               <h3>Gym Analytics Dashboard</h3>
             </div>
             <p class="card__blurb">
@@ -103,6 +129,29 @@
               <span>GitHub Actions</span>
               <span>Dashboards</span>
               <span>SVG</span>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__head">
+              <h3>Firefighter Pay vs Cost of Living</h3>
+            </div>
+            <p class="card__blurb">
+              Where a firefighter's salary goes furthest once cost of living is taken out, and whether those states are happy ones.
+            </p>
+            <ul class="card__bullets">
+              <li><strong>Problem:</strong> Raw salaries make expensive states look like the best places to work.</li>
+              <li><strong>Approach:</strong> Scraped salary, cost of living and happiness data for every state, adjusted pay to national-average prices, and blended pay and happiness into one weighted score.</li>
+              <li><strong>Outcome:</strong> New Jersey comes out on top. Hawaii is the happiest state and has the worst adjusted pay.</li>
+            </ul>
+            <div class="card__links">
+              <a class="btn btn--sm" href="./firefighting/index.html">View dashboard</a>
+            </div>
+            <div class="card__meta">
+              <span>Python</span>
+              <span>pandas</span>
+              <span>Web scraping</span>
+              <span>Plotly</span>
             </div>
           </article>
 

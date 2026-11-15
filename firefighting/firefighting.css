@@ -1,0 +1,52 @@
+/* ==========================================================
+   Firefighter pay dashboard — page-specific pieces.
+   KPI cards, chart cards and toggles come from energy-dashboard.css.
+   ========================================================== */
+
+/* ==========================================================
+   Intro
+   ========================================================== */
+.dash-note a { color: var(--brand); font-weight: 600; }
+
+/* The intro section already supplies the space above the KPI row. */
+.ff-results { padding-top: 0; }
+
+/* ==========================================================
+   Methodology
+   ========================================================== */
+.arch-note a { color: var(--brand); }
+
+.ff-formula {
+  display: block;
+  margin: 0.55rem 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text);
+  background: rgba(108, 99, 255, 0.08);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.ff-caveats__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.96rem;
+  color: var(--brand);
+}
+
+.ff-caveats {
+  margin: 0 0 1.6rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.ff-caveats li + li { margin-top: 0.35rem; }
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 620px) {
+  .chart-card__head .toggle { width: 100%; }
+  .chart-card__head .toggle__btn { flex: 1; }
+}

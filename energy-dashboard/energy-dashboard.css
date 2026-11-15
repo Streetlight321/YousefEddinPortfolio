@@ -1,0 +1,466 @@
+/* ==========================================================
+   Energy dashboard — page-specific styles
+   Extends styles.css; all colour, radius and shadow values
+   come from the site tokens.
+   ========================================================== */
+
+/* A class that sets `display` outbids the UA sheet's [hidden] rule. */
+[hidden] { display: none !important; }
+
+/* ==========================================================
+   Intro + notices
+   ========================================================== */
+.dash-intro .section__header { margin-bottom: 1rem; }
+
+.dash-notice {
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.1rem;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.dash-notice code {
+  font-family: 'Inter', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  background: rgba(108, 99, 255, 0.09);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+}
+
+.dash-notice--sample {
+  background: rgba(94, 208, 189, 0.12);
+  border-left: 3px solid var(--highlight);
+  color: var(--text);
+}
+
+.dash-notice--error {
+  background: rgba(255, 122, 192, 0.12);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  margin-bottom: 2rem;
+}
+
+.dash-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  max-width: 76ch;
+  margin: 0 0 1.4rem;
+}
+.dash-note strong { color: var(--text); }
+
+/* ==========================================================
+   Loading state
+   ========================================================== */
+.dash-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 3.5rem 0;
+  color: var(--muted);
+}
+.dash-loading p { margin: 0; }
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(108, 99, 255, 0.18);
+  border-top-color: var(--brand);
+  animation: dash-spin 0.8s linear infinite;
+}
+
+@keyframes dash-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}
+
+/* ==========================================================
+   Section navigation
+   ========================================================== */
+.dash-nav {
+  position: sticky;
+  top: 74px;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(1.2) blur(10px);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px);
+  box-shadow: 0 1px 10px rgba(35, 35, 54, 0.05);
+}
+
+.dash-nav__inner {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px 0;
+  scrollbar-width: none;
+}
+.dash-nav__inner::-webkit-scrollbar { display: none; }
+
+.dash-nav__link {
+  flex: 0 0 auto;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.dash-nav__link:hover,
+.dash-nav__link:focus-visible {
+  background: var(--highlight);
+  color: #fff;
+  outline: none;
+}
+.dash-nav__link.is-active {
+  background: rgba(108, 99, 255, 0.12);
+  color: var(--brand);
+}
+
+/* ==========================================================
+   Controls
+   ========================================================== */
+.dash-controls {
+  border-bottom: 1px solid rgba(103, 103, 136, 0.12);
+  padding: 1.1rem 0;
+}
+
+.dash-controls__inner {
+  display: flex;
+  gap: var(--gap);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+/* min-width:0 lets the select shrink; without it a long region name stretches
+   the flex item past the viewport. */
+.dash-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dash-control__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dash-select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid rgba(108, 99, 255, 0.18);
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  min-width: min(340px, 78vw);
+  max-width: 100%;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.dash-select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Segmented range filter, matching the gym dashboard's pattern. */
+.range-filter {
+  display: inline-flex;
+  padding: 4px;
+  background: #f1f0f7;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.range-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.range-btn:hover { color: var(--brand); }
+.range-btn.is-active {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(108, 99, 255, 0.25);
+}
+.range-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Small in-card toggle */
+.toggle {
+  display: inline-flex;
+  padding: 3px;
+  background: #f1f0f7;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.toggle__btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.76rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.toggle__btn:hover { color: var(--brand); }
+.toggle__btn.is-active { background: var(--panel); color: var(--brand); box-shadow: var(--shadow-sm); }
+.toggle__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* ==========================================================
+   Section headings
+   ========================================================== */
+.dash-section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+
+.dash-section__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+  color: var(--brand);
+  letter-spacing: -0.01em;
+}
+
+.dash-section__sub {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================
+   KPI cards
+   ========================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin-bottom: 1.8rem;
+}
+
+.kpi {
+  position: relative;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.05rem 1.15rem 1.15rem;
+  overflow: hidden;
+}
+
+.kpi::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--highlight));
+}
+
+.kpi__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kpi__value {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.kpi__note {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+  min-height: 1.15rem;
+}
+
+/* ==========================================================
+   Chart cards
+   ========================================================== */
+.chart-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1.2rem 0.9rem;
+  margin-bottom: var(--gap);
+}
+
+.chart-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.chart-card__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.chart-card__hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.chart { width: 100%; }
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 120px;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  background: rgba(103, 103, 136, 0.04);
+  border-radius: var(--radius-sm);
+}
+
+.chart-grid { display: grid; gap: var(--gap); }
+.chart-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ==========================================================
+   Pipeline diagram
+   ========================================================== */
+.pipeline {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  counter-reset: pipeline;
+}
+
+.pipeline__step {
+  position: relative;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.1rem 1.2rem;
+}
+
+/* Connector arrow between steps on wide screens. */
+.pipeline__step::after {
+  content: "→";
+  position: absolute;
+  right: calc(var(--gap) / -2 - 7px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(108, 99, 255, 0.45);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.pipeline__step:nth-child(3n)::after,
+.pipeline__step:last-child::after { content: none; }
+
+.pipeline__badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background: rgba(108, 99, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+
+.pipeline__step h4 {
+  margin: 0.6rem 0 0.35rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.pipeline__step p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.arch-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-bottom: 1.6rem;
+}
+
+.arch-note h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.96rem;
+  color: var(--brand);
+}
+
+.arch-note p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.dash-links { margin-top: 0.5rem; }
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .pipeline,
+  .arch-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipeline__step:nth-child(3n)::after { content: "→"; }
+  .pipeline__step:nth-child(2n)::after { content: none; }
+  .pipeline__step:last-child::after { content: none; }
+}
+
+@media (max-width: 820px) {
+  .dash-nav { position: static; }
+  .chart-grid--2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .pipeline,
+  .arch-notes { grid-template-columns: minmax(0, 1fr); }
+  .pipeline__step::after { content: none !important; }
+  .dash-controls__inner { align-items: stretch; }
+  .dash-select { min-width: 0; width: 100%; }
+  .chart-card { padding: 1rem 0.85rem 0.75rem; }
+}

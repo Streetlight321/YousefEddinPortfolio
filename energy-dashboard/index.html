@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>U.S. Power Grid Intelligence · Yousef Eddin</title>
+  <link rel="icon" type="image/png" href="../Me.png">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="energy-dashboard.css" />
+  <meta name="description" content="Interactive analysis of U.S. electricity demand, day-ahead forecast accuracy, generation, and grid behavior across balancing authorities." />
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand__title">
+          <a href="../index.html" class="brand__link">Yousef Eddin</a>
+        </h1>
+        <p class="brand__tagline">Data Engineer &amp; Analyst</p>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../blog/index.html">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="header-icon" href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21h-4V9z"/></svg>
+        </a>
+        <a class="header-icon" href="mailto:Yousef.Eddin123@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a class="btn btn--sm btn--ghost" href="../Yousef_Résumé.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ======= Title ======= -->
+    <section class="section dash-intro" id="overview" aria-labelledby="dash-heading">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <span class="intro__eyebrow">Data engineering capstone</span>
+          <h2 class="section__title" id="dash-heading">U.S. Power Grid Intelligence</h2>
+          <p class="section__subtitle">
+            Interactive analysis of electricity demand, forecasting performance, generation,
+            and grid behavior across U.S. balancing authorities.
+          </p>
+        </div>
+
+        <p class="dash-notice dash-notice--sample" id="sample-notice" hidden>
+          <strong>Sample data.</strong> These charts are running on synthetic demonstration
+          data (generated <span id="sample-generated">—</span>), not verified EIA values.
+          Region codes beginning <code>DEMO-</code> are fictional. Drop a real Gold export
+          into <code>energy-dashboard/data/</code> and the dashboard switches to it automatically.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======= Section navigation ======= -->
+    <nav class="dash-nav" aria-label="Dashboard sections">
+      <div class="container dash-nav__inner">
+        <a class="dash-nav__link is-active" href="#overview">Overview</a>
+        <a class="dash-nav__link" href="#demand">Demand</a>
+        <a class="dash-nav__link" href="#forecasting">Forecasting</a>
+        <a class="dash-nav__link" href="#grid-balance">Grid Balance</a>
+        <a class="dash-nav__link" href="#regions">Regions</a>
+        <a class="dash-nav__link" href="#architecture">Architecture</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div id="dash-loading" class="dash-loading" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading grid data…</p>
+      </div>
+
+      <p id="dash-error" class="dash-notice dash-notice--error" role="alert" hidden></p>
+    </div>
+
+    <div id="dash-body" hidden>
+
+      <!-- ======= Controls ======= -->
+      <div class="dash-controls">
+        <div class="container dash-controls__inner">
+          <div class="dash-control">
+            <label class="dash-control__label" for="region-select">Balancing authority</label>
+            <select class="dash-select" id="region-select"></select>
+          </div>
+
+          <div class="dash-control">
+            <span class="dash-control__label" id="range-label">Date range</span>
+            <div class="range-filter" id="range-filter" role="tablist" aria-labelledby="range-label"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= 1. Demand Overview ======= -->
+      <section class="section" id="demand" aria-labelledby="demand-heading">
+        <div class="container">
+          <div class="dash-section__head">
+            <div>
+              <h3 class="dash-section__title" id="demand-heading">Demand Overview</h3>
+              <p class="dash-section__sub">
+                <span data-context-region>—</span> · <span data-context-range>—</span>
+                · covering <span id="demand-window">—</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi" id="kpi-avg-demand">
+              <p class="kpi__label">Average demand</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+            <div class="kpi" id="kpi-peak-demand">
+              <p class="kpi__label">Peak demand</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note">Highest single hour in range</p>
+            </div>
+            <div class="kpi" id="kpi-latest-demand">
+              <p class="kpi__label">Latest demand</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+            <div class="kpi" id="kpi-peak-hour">
+              <p class="kpi__label">Typical peak hour</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <h4 class="chart-card__title">Demand Over Time</h4>
+              <p class="chart-card__hint">Daily average with the min–max band for each day.</p>
+            </div>
+            <div class="chart" id="chart-demand-time" style="height:380px"></div>
+          </div>
+
+          <div class="chart-grid chart-grid--2">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Typical 24-Hour Load Profile</h4>
+                <p class="chart-card__hint">Average demand by hour of day, across the selected range.</p>
+              </div>
+              <div class="chart" id="chart-load-profile" style="height:320px"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Highest-Demand Balancing Authorities</h4>
+                <div class="toggle" data-toggle-group="top-region-metric" role="group" aria-label="Ranking metric">
+                  <button type="button" class="toggle__btn is-active" data-value="avg" aria-pressed="true">Average</button>
+                  <button type="button" class="toggle__btn" data-value="peak" aria-pressed="false">Peak</button>
+                </div>
+              </div>
+              <div class="chart" id="chart-top-regions" style="height:320px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= 2. Forecast Performance ======= -->
+      <section class="section section--alt" id="forecasting" aria-labelledby="forecast-heading">
+        <div class="container">
+          <div class="dash-section__head">
+            <div>
+              <h3 class="dash-section__title" id="forecast-heading">Forecast Performance</h3>
+              <p class="dash-section__sub">
+                How close the published day-ahead forecast came to actual demand for
+                <span data-context-region>—</span> · <span data-context-range>—</span>
+                · covering <span id="forecast-window">—</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi" id="kpi-mape">
+              <p class="kpi__label">MAPE</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+            <div class="kpi" id="kpi-mae">
+              <p class="kpi__label">MAE</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note">Mean absolute error</p>
+            </div>
+            <div class="kpi" id="kpi-rmse">
+              <p class="kpi__label">RMSE</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note">Penalises large misses</p>
+            </div>
+            <div class="kpi" id="kpi-bias">
+              <p class="kpi__label">Forecast bias</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+          </div>
+
+          <p class="dash-note">
+            Bias keeps its sign: <strong>positive</strong> means actual demand tended to exceed
+            the forecast, <strong>negative</strong> means actual demand tended to fall below it.
+            These are observed differences, not statements about cause.
+          </p>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <h4 class="chart-card__title">Actual vs Forecast</h4>
+              <p class="chart-card__hint">Hourly actual demand against the day-ahead forecast.</p>
+            </div>
+            <div class="chart" id="chart-actual-forecast" style="height:380px"></div>
+          </div>
+
+          <div class="chart-grid chart-grid--2">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Forecast Error by Hour</h4>
+                <p class="chart-card__hint">Mean absolute error for each hour of the day.</p>
+              </div>
+              <div class="chart" id="chart-error-hour" style="height:320px"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Forecast Accuracy by Region</h4>
+                <p class="chart-card__hint">Ranked by MAPE; the most accurate region sits at the top.</p>
+              </div>
+              <div class="chart" id="chart-region-accuracy" style="height:320px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= 3. Grid Balance ======= -->
+      <section class="section" id="grid-balance" aria-labelledby="grid-heading">
+        <div class="container">
+          <div class="dash-section__head">
+            <div>
+              <h3 class="dash-section__title" id="grid-heading">Grid Balance</h3>
+              <p class="dash-section__sub">
+                Demand, net generation and total interchange for
+                <span data-context-region>—</span> · <span data-context-range>—</span>
+                · covering <span id="grid-window">—</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi" id="kpi-grid-demand">
+              <p class="kpi__label">Demand</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+            <div class="kpi" id="kpi-grid-generation">
+              <p class="kpi__label">Net generation</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+            <div class="kpi" id="kpi-grid-interchange">
+              <p class="kpi__label">Total interchange</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+            <div class="kpi" id="kpi-grid-difference">
+              <p class="kpi__label">Generation minus demand</p>
+              <p class="kpi__value">—</p>
+              <p class="kpi__note"></p>
+            </div>
+          </div>
+
+          <p class="dash-note">
+            Hours the source never published stay empty rather than being drawn as zero.
+            Interchange is reported with the sign the EIA publishes; this page does not
+            label a region as a net importer or exporter.
+          </p>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <h4 class="chart-card__title">Demand vs Net Generation</h4>
+              <div class="toggle" data-toggle-group="interchange" role="group" aria-label="Interchange overlay">
+                <button type="button" class="toggle__btn is-active" data-value="off" aria-pressed="true">Hide interchange</button>
+                <button type="button" class="toggle__btn" data-value="on" aria-pressed="false">Show interchange</button>
+              </div>
+            </div>
+            <div class="chart" id="chart-grid-balance" style="height:380px"></div>
+          </div>
+
+          <div class="chart-grid chart-grid--2">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Generation Minus Demand</h4>
+                <p class="chart-card__hint">Net generation minus demand, centred on zero.</p>
+              </div>
+              <div class="chart" id="chart-grid-difference" style="height:320px"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Total Interchange</h4>
+                <p class="chart-card__hint">Published interchange over time, sign preserved.</p>
+              </div>
+              <div class="chart" id="chart-grid-interchange" style="height:320px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= 4. Regional Comparison ======= -->
+      <section class="section section--alt" id="regions" aria-labelledby="regions-heading">
+        <div class="container">
+          <div class="dash-section__head">
+            <div>
+              <h3 class="dash-section__title" id="regions-heading">Regional Comparison</h3>
+              <p class="dash-section__sub">
+                All balancing authorities · <span data-context-range>—</span>.
+                The selected region is highlighted and flagged in its tooltip.
+              </p>
+            </div>
+          </div>
+
+          <div class="chart-grid chart-grid--2">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Highest Average Demand</h4>
+              </div>
+              <div class="chart" id="chart-region-avg" style="height:300px"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Highest Peak Demand</h4>
+              </div>
+              <div class="chart" id="chart-region-peak" style="height:300px"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Best Forecast Accuracy</h4>
+                <p class="chart-card__hint">Lowest MAPE first.</p>
+              </div>
+              <div class="chart" id="chart-region-mape" style="height:300px"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Highest Forecast Error</h4>
+                <p class="chart-card__hint">Largest mean absolute error in MWh.</p>
+              </div>
+              <div class="chart" id="chart-region-error" style="height:300px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======= 5. Methodology ======= -->
+    <section class="section" id="architecture" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="dash-section__head">
+          <div>
+            <h3 class="dash-section__title" id="arch-heading">Methodology &amp; Architecture</h3>
+            <p class="dash-section__sub">How a raw EIA request becomes the charts above.</p>
+          </div>
+        </div>
+
+        <ol class="pipeline" aria-label="Data pipeline stages">
+          <li class="pipeline__step">
+            <span class="pipeline__badge">Source</span>
+            <h4>EIA API</h4>
+            <p>Hourly balancing-authority region data, pulled incrementally with a 48-hour lookback so revised records are picked up again.</p>
+          </li>
+          <li class="pipeline__step">
+            <span class="pipeline__badge">Bronze</span>
+            <h4>Raw ingestion</h4>
+            <p>Source-oriented rows exactly as published, keyed by period, respondent and metric type.</p>
+          </li>
+          <li class="pipeline__step">
+            <span class="pipeline__badge">Silver</span>
+            <h4>Domain tables</h4>
+            <p>Cleaned and split into demand, generation and interchange, one row per hour and region.</p>
+          </li>
+          <li class="pipeline__step">
+            <span class="pipeline__badge">Gold</span>
+            <h4>Analytics aggregates</h4>
+            <p>Daily demand shape, day-ahead forecast accuracy, hourly grid balance and a per-region summary.</p>
+          </li>
+          <li class="pipeline__step">
+            <span class="pipeline__badge">Export</span>
+            <h4>Static JSON</h4>
+            <p>Gold tables exported to flat JSON files. No database credentials ever reach the browser.</p>
+          </li>
+          <li class="pipeline__step">
+            <span class="pipeline__badge">Dashboard</span>
+            <h4>This page</h4>
+            <p>Vanilla JavaScript loads the JSON once and filters it client-side; Plotly.js draws the charts.</p>
+          </li>
+        </ol>
+
+        <div class="arch-notes">
+          <div class="arch-note">
+            <h4>Why a medallion layout</h4>
+            <p>
+              Bronze keeps an auditable copy of what the source actually said. Silver makes it
+              queryable. Gold answers the questions. Every write is an upsert, so re-running the
+              pipeline over the same window changes nothing.
+            </p>
+          </div>
+          <div class="arch-note">
+            <h4>What the numbers are</h4>
+            <p>
+              Forecast metrics are recomputed from actual and forecast demand rather than averaged
+              from a pre-divided percentage. MAPE excludes hours where demand is zero, because the
+              ratio is undefined there.
+            </p>
+          </div>
+          <div class="arch-note">
+            <h4>Scheduling</h4>
+            <p>
+              A GitHub Actions workflow runs the pipeline hourly, extracts only the window that
+              changed, and refreshes Bronze, Silver and Gold in that order.
+            </p>
+          </div>
+        </div>
+
+        <div class="card__links dash-links">
+          <a class="btn btn--sm" href="../projects.html">Back to projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer__contact">
+        <a href="mailto:Yousef.Eddin123@gmail.com">✉ Yousef.Eddin123@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener">in/ yeddin</a>
+        <a href="tel:17044941541">☎ (704) 494-1541</a>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> <strong>Yousef Eddin</strong> · Built with vanilla HTML &amp; CSS</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.plot.ly/plotly-basic-3.1.1.min.js"
+          integrity="sha384-likzQhiDRWRojD8GUg3nWIHDnI5NEIBhJslKCxLv8Q8Uq3j/0kp0oDK9lLHECpyJ"
+          crossorigin="anonymous"
+          defer></script>
+  <script src="../site.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/filters.js" defer></script>
+  <script src="js/demand.js" defer></script>
+  <script src="js/forecast.js" defer></script>
+  <script src="js/grid.js" defer></script>
+  <script src="js/regional.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

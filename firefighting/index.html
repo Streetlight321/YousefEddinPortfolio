@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Firefighter Pay vs Cost of Living · Yousef Eddin</title>
+  <link rel="icon" type="image/png" href="../Me.png">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css" />
+  <!-- Shared dashboard pieces (KPI cards, chart cards, toggles) live with the energy dashboard. -->
+  <link rel="stylesheet" href="../energy-dashboard/energy-dashboard.css" />
+  <link rel="stylesheet" href="firefighting.css" />
+  <meta name="description" content="Where a firefighter's salary goes furthest once cost of living is taken out, and how that lines up with how happy each state is." />
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand__title">
+          <a href="../index.html" class="brand__link">Yousef Eddin</a>
+        </h1>
+        <p class="brand__tagline">Data Engineer &amp; Analyst</p>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../blog/index.html">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="header-icon" href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21h-4V9z"/></svg>
+        </a>
+        <a class="header-icon" href="mailto:Yousef.Eddin123@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a class="btn btn--sm btn--ghost" href="../Yousef_Résumé.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ======= Title ======= -->
+    <section class="section dash-intro" id="overview" aria-labelledby="ff-heading">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <span class="intro__eyebrow">Data analysis</span>
+          <h2 class="section__title" id="ff-heading">Firefighter Pay vs Cost of Living</h2>
+          <p class="section__subtitle">
+            I am becoming increasingly interested interested in becoming a fighter fighter.
+            As a data scientist, I wanted to gather data. I live in North Carolina, so I'm 
+            familiar with under funded public services. If I were to become a firefighter, I
+            want to live in place that's good enough to set roots in. 
+            I took the firefighter salary by state adjusted for the cost of living, the 
+            happiness by state, then scored it 50/50 between the two.
+          </p>
+        </div>
+        <p class="dash-note" id="ff-built" hidden>
+          Data pulled <span data-fill="built">—</span> · <span data-fill="nStates">—</span> states ·
+          <a href="#methodology">How the numbers work</a>
+        </p>
+        <p class="dash-notice dash-notice--error" id="ff-error" role="alert" hidden>
+          The chart data didn't load. Run <code>python dashboard.py --portfolio</code> in the
+          cost_of_living project to regenerate <code>firefighting/data/dashboard-data.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <div id="ff-body" hidden>
+      <section class="section ff-results" aria-labelledby="ff-results-heading">
+        <div class="container">
+          <h3 class="visually-hidden" id="ff-results-heading">Results</h3>
+
+          <div class="kpi-grid" id="ff-kpis"></div>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h4 class="chart-card__title" id="ff-map-title">Where pay goes furthest</h4>
+                <p class="chart-card__hint" id="ff-map-hint">Median salary adjusted to national-average prices.</p>
+              </div>
+              <div class="toggle" id="ff-map-toggle" role="group" aria-label="Map metric"></div>
+            </div>
+            <div class="chart" id="chart-map"></div>
+          </div>
+
+          <div class="chart-grid chart-grid--2">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Do pricier states pay more?</h4>
+                <p class="chart-card__hint">Mostly, but not by enough. The dotted line is the national average.</p>
+              </div>
+              <div class="chart" id="chart-cli"></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Top 10: raw vs adjusted</h4>
+                <p class="chart-card__hint">The ten best states after adjustment, next to what the paycheck says.</p>
+              </div>
+              <div class="chart" id="chart-top10"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <h4 class="chart-card__title">Adjusted pay vs happiness</h4>
+              <p class="chart-card__hint">Dotted lines are the state medians. Top right is where you want to be.</p>
+            </div>
+            <div class="chart" id="chart-happiness"></div>
+          </div>
+
+          <div class="chart-grid chart-grid--2">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Ranked by overall score</h4>
+                <p class="chart-card__hint">How much of each score comes from pay and how much from happiness.</p>
+              </div>
+              <div class="chart" id="chart-score"></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Ranked by adjusted salary</h4>
+                <p class="chart-card__hint">Pay alone, after cost of living.</p>
+              </div>
+              <div class="chart" id="chart-adjusted"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======= Methodology ======= -->
+    <section class="section section--alt" id="methodology" aria-labelledby="method-heading">
+      <div class="container">
+        <div class="dash-section__head">
+          <div>
+            <h3 class="dash-section__title" id="method-heading">Methodology</h3>
+            <p class="dash-section__sub">Where the numbers come from and what they can't tell you.</p>
+          </div>
+        </div>
+
+        <div class="arch-notes">
+          <div class="arch-note">
+            <h4>Data sources</h4>
+            <p>
+              Median firefighter salary by state from
+              <a href="https://usfiredept.com/firefighter-salary" target="_blank" rel="noopener">usfiredept.com</a>.
+              Cost of living index (100 = national average) and the 0–100 Total Happiness Score from World Population Review
+              (<a href="https://worldpopulationreview.com/state-rankings/cost-of-living-index-by-state" target="_blank" rel="noopener">cost of living</a>,
+              <a href="https://worldpopulationreview.com/state-rankings/happiest-states" target="_blank" rel="noopener">happiness</a>).
+              All three are scraped with pandas and joined on state name. Only states in all three
+              sources make it through (<span data-fill="nStates">—</span> of them).
+            </p>
+          </div>
+          <div class="arch-note">
+            <h4>Adjusted salary</h4>
+            <p>
+              <code class="ff-formula">median salary ÷ cost of living index × 100</code>
+              This is what the salary would buy at national-average prices. $70,000 in a state with an
+              index of 125 works out to $56,000.
+            </p>
+          </div>
+          <div class="arch-note">
+            <h4>Overall score</h4>
+            <p>
+              Dollars and happiness points don't add up, so each one is min-max scaled first. The
+              lowest state gets 0 and the highest gets 1. Then:
+              <code class="ff-formula">100 × (<span data-fill="payWeight">—</span> × pay + <span data-fill="happinessWeight">—</span> × happiness)</code>
+              The weights are a single constant in the code. I went with an even split, which is a
+              judgement call, not a finding.
+            </p>
+          </div>
+        </div>
+
+        <h4 class="ff-caveats__title">What this doesn't tell you</h4>
+        <ul class="ff-caveats">
+          <li>Scores only compare these states against each other. A 0 means "last in this group", not "no pay". Add or drop a state and the rest move.</li>
+          <li>**IMPORTANT**:State-wide numbers hide the gap between a city department and a rural one in the same state.</li>
+          <li>The cost of living index ignores state income tax, pensions, overtime and shift schedules, which are a big part of what a firefighter actually takes home.</li>
+          <li>The three sources may not cover the same year. The happiness score is a composite index built from many indicators, not a survey of firefighters.</li>
+        </ul>
+
+        <div class="card__links dash-links">
+          <a class="btn btn--sm" href="../projects.html">Back to projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer__contact">
+        <a href="mailto:Yousef.Eddin123@gmail.com">✉ Yousef.Eddin123@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener">in/ yeddin</a>
+        <a href="tel:17044941541">☎ (704) 494-1541</a>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> <strong>Yousef Eddin</strong> · Built with vanilla HTML &amp; CSS</p>
+    </div>
+  </footer>
+
+  <!-- Full bundle: the map needs choropleth, which plotly-basic doesn't include. -->
+  <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"
+          integrity="sha384-eyWfwv4NWkH7sLjk6s+Al2SBmZhX8gcLellpr+PLrfiNaHoTlAQTG9zDi4Z0liz8"
+          crossorigin="anonymous"
+          defer></script>
+  <script src="../site.js" defer></script>
+  <script src="data/dashboard-data.js" defer></script>
+  <script src="firefighting.js" defer></script>
+</body>
+</html>
