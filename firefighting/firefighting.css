@@ -115,6 +115,8 @@
 }
 .ff-table th:nth-child(-n+2),
 .ff-table td:nth-child(-n+2) { text-align: left; }
+#ff-county-table th:nth-child(3),
+#ff-county-table td:nth-child(3) { text-align: left; }
 
 .ff-table thead th {
   position: sticky;

@@ -69,6 +69,7 @@
         </div>
         <p class="dash-note" id="ff-built" hidden>
           Data pulled <span data-fill="built">—</span> · <span data-fill="nStates">—</span> states ·
+          <span data-fill="nCounties">—</span> counties ·
           <a href="#methodology">How the numbers work</a>
         </p>
         <p class="dash-notice dash-notice--error" id="ff-error" role="alert" hidden>
@@ -139,6 +140,59 @@
           </div>
         </div>
       </section>
+
+      <!-- ======= By county ======= -->
+      <section class="section section--alt" id="counties" aria-labelledby="county-heading">
+        <div class="container">
+          <div class="dash-section__head">
+            <div>
+              <h3 class="dash-section__title" id="county-heading">By county</h3>
+              <p class="dash-section__sub">
+                State averages hide a lot, so I also pulled county pay from the Census Bureau.
+                <span data-fill="nCounties">—</span> counties have enough survey responses to trust.
+                The Census groups firefighters with other protective service jobs, so these numbers run lower than the
+                state salaries above. <a href="#county-method">More on the county data</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h4 class="chart-card__title" id="ff-county-map-title">Where pay goes furthest, by county</h4>
+                <p class="chart-card__hint" id="ff-county-map-hint">County pay adjusted by the state's cost of living. Grey counties don't have enough data.</p>
+              </div>
+              <div class="toggle" id="ff-county-map-toggle" role="group" aria-label="County map metric"></div>
+            </div>
+            <div class="chart" id="chart-countyMap"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <h4 class="chart-card__title">How much pay varies inside each state</h4>
+              <p class="chart-card__hint">Each dot is a county, adjusted for cost of living. The orange dash is the state figure used above.</p>
+            </div>
+            <div class="chart" id="chart-countySpread"></div>
+          </div>
+
+          <div class="chart-grid chart-grid--2">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Top 20 counties</h4>
+                <p class="chart-card__hint">Ranked by adjusted pay. Whiskers show the Census margin of error.</p>
+              </div>
+              <div class="chart" id="chart-topCounties"></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <h4 class="chart-card__title">Does the job pay well locally?</h4>
+                <p class="chart-card__hint">Firefighting pay against the median pay of all workers in the county. Above the dotted line pays better than the typical local job.</p>
+              </div>
+              <div class="chart" id="chart-countyVsLocal"></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- ======= Methodology ======= -->
@@ -182,12 +236,27 @@
               judgement call, not a finding.
             </p>
           </div>
+          <div class="arch-note" id="county-method">
+            <h4>County data</h4>
+            <p>
+              Median earnings and worker counts by county from the Census Bureau's
+              <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html" target="_blank" rel="noopener">American Community Survey</a>
+              (5-year estimates, 2020–2024), pulled through the Census API. The Census reports firefighters together with
+              other protective service workers such as security guards and lifeguards, and includes part-time workers.
+              A county only counts if at least <span data-fill="countyMinWorkers">—</span> people work in that group and the
+              margin of error is small next to the estimate (coefficient of variation at most
+              <span data-fill="countyMaxCv">—</span>). That leaves <span data-fill="nCounties">—</span> of
+              <span data-fill="nCountiesTotal">—</span> counties. Cost of living only exists by state, so every county is
+              adjusted by its state's index.
+            </p>
+          </div>
         </div>
 
         <h4 class="ff-caveats__title">What this doesn't tell you</h4>
         <ul class="ff-caveats">
           <li>Scores only compare these states against each other. A 0 means "last in this group", not "no pay". Add or drop a state and the rest move.</li>
-          <li>**IMPORTANT**:State-wide numbers hide the gap between a city department and a rural one in the same state.</li>
+          <li>**IMPORTANT**:State-wide numbers hide the gap between a city department and a rural one in the same state. The county charts show how big that gap is, but they still use the state cost of living index.</li>
+          <li>The county figures cover a wider job group than firefighters alone, so compare counties with each other rather than with the state salaries.</li>
           <li>The cost of living index ignores state income tax, pensions, overtime and shift schedules, which are a big part of what a firefighter actually takes home.</li>
           <li>The three sources may not cover the same year. The happiness score is a composite index built from many indicators, not a survey of firefighters.</li>
         </ul>
@@ -209,6 +278,24 @@
           <div class="ff-table-wrap" tabindex="0" role="region" aria-label="State data table, scrollable">
             <table class="ff-table" id="ff-table">
               <caption class="visually-hidden">Firefighter pay, cost of living and happiness by state</caption>
+              <thead><tr></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="ff-data" id="ff-county-data" hidden>
+          <summary class="ff-data__summary">
+            County table data
+            <span class="ff-data__count">(<span data-fill="nCounties">—</span> counties)</span>
+          </summary>
+          <p class="ff-data__hint">
+            Census estimates for counties with enough data. "± MOE" is the 90% margin of error on the firefighting median.
+            Adjusted pay and the local ratio are calculated. Click a column heading to sort.
+          </p>
+          <div class="ff-table-wrap" tabindex="0" role="region" aria-label="County data table, scrollable">
+            <table class="ff-table" id="ff-county-table">
+              <caption class="visually-hidden">Firefighting pay by county</caption>
               <thead><tr></tr></thead>
               <tbody></tbody>
             </table>
