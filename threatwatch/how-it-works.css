@@ -1,0 +1,22 @@
+/* ThreatWatch case study. Light theme, extends styles.css. */
+.how > :not(.section__header):not(.how__figure) { max-width: 72ch; }
+.how h3 { margin: 2.4rem 0 0.5rem; color: var(--brand); font-size: 1.3rem; letter-spacing: -0.01em; }
+.how p, .how li { font-size: 1rem; }
+.how ul, .how ol { padding-left: 1.3rem; }
+.how li { margin-bottom: 0.5rem; }
+.how code { font-size: 0.9em; background: rgba(108, 99, 255, 0.09); border-radius: 6px; padding: 0.1em 0.4em; }
+.how__links { display: flex; gap: 10px; flex-wrap: wrap; }
+.how .card__meta { margin-top: 2.4rem; }
+
+.how__figure { margin: 1.4rem 0; padding: 1.4rem; background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; }
+.how__figure figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 0.6rem; }
+.dia { display: block; width: 100%; min-width: 760px; height: auto; }
+.dia__box rect { fill: #f7f6ff; stroke: rgba(108, 99, 255, 0.35); stroke-width: 1.5; }
+.dia__box .dia__box--hot { fill: rgba(108, 99, 255, 0.16); stroke: var(--brand); }
+.dia__box .dia__box--db { fill: rgba(94, 208, 189, 0.2); stroke: var(--highlight); }
+.dia__line path { fill: none; stroke: var(--muted); stroke-width: 1.5; marker-end: url(#arr); }
+.dia__head { fill: var(--muted); }
+.dia text { text-anchor: middle; }
+.dia__name text { fill: var(--text); font-size: 16px; font-weight: 700; }
+.dia__sub text { fill: var(--muted); font-size: 13px; }
+.dia .dia__side { text-anchor: start; }

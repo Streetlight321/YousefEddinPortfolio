@@ -533,6 +533,14 @@ a { color: var(--brand); }
   box-shadow: 0 6px 14px rgba(94, 208, 189, 0.35);
 }
 
+.card__preview {
+  display: block;
+  width: calc(100% + 2.8rem);
+  max-width: none;
+  height: auto;
+  margin: -1.4rem -1.4rem 1.2rem;
+}
+
 .card__head {
   display: flex;
   justify-content: space-between;

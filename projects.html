@@ -83,6 +83,32 @@
           </article>
 
           <article class="card card--featured" data-reveal>
+            <img class="card__preview" src="threatwatch/preview.svg" alt="" width="640" height="200" loading="lazy">
+            <div class="card__head">
+              <h3>ThreatWatch: Live Honeypot</h3>
+            </div>
+            <p class="card__blurb">
+              A live honeypot and threat intelligence dashboard that captures automated vulnerability scans and credential discovery attempts against this website.
+            </p>
+            <ul class="card__bullets">
+              <li><strong>Problem:</strong> Bots ask this site for passwords and API keys, and my analytics only showed a list of paths.</li>
+              <li><strong>Approach:</strong> An edge function classifies each probe, answers some with fake credentials, and logs it to Supabase without storing the address.</li>
+              <li><strong>Outcome:</strong> A public dashboard of real scanning activity by category, endpoint, country and time.</li>
+            </ul>
+            <div class="card__links">
+              <a class="btn btn--sm" href="./threatwatch/index.html">Live dashboard</a>
+              <a class="btn btn--sm btn--ghost" href="./threatwatch/how-it-works.html">How it works</a>
+            </div>
+            <div class="card__meta">
+              <span>Cybersecurity</span>
+              <span>Cloudflare Functions</span>
+              <span>Supabase</span>
+              <span>PostgreSQL</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="card card--featured" data-reveal>
             <div class="card__head">
               <h3>U.S. Power Grid Intelligence Platform</h3>
             </div>

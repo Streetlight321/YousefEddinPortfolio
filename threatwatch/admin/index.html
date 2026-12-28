@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ThreatWatch admin</title>
+  <link rel="icon" type="image/png" href="../../Me.png">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../threatwatch.css" />
+  <meta name="description" content="ThreatWatch admin." />
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+<body class="tw">
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand__title">
+          <a href="../../index.html" class="brand__link">Yousef Eddin</a>
+        </h1>
+        <p class="brand__tagline">Data Engineer &amp; Analyst</p>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../projects.html">Projects</a></li>
+          <li><a href="../../blog/index.html">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="header-icon" href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21h-4V9z"/></svg>
+        </a>
+        <a class="header-icon" href="mailto:Yousef.Eddin123@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a class="btn btn--sm btn--ghost" href="../../Yousef_Résumé.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container tw-main">
+    <div class="tw-top">
+      <div>
+        <h2 class="tw-title">ThreatWatch admin</h2>
+        <p class="tw-links"><a href="../index.html">Public dashboard</a></p>
+      </div>
+      <button type="button" class="tw-btn" id="a-logout" hidden>Sign out</button>
+    </div>
+
+    <p id="a-message" class="tw-notice tw-notice--warn" role="alert" hidden></p>
+
+    <form id="a-login" class="tw-card tw-login" hidden>
+      <h3>Sign in</h3>
+      <label>Email <input type="email" name="email" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit" class="tw-btn tw-btn--solid">Sign in</button>
+    </form>
+
+    <div id="a-app" hidden>
+      <div class="tw-gridlayout">
+        <section class="tw-card" aria-labelledby="a-h-settings">
+          <div class="tw-card__head"><h3 id="a-h-settings">Collection</h3></div>
+          <form id="a-settings" class="tw-form">
+            <label class="tw-check"><input type="checkbox" name="enabled"> Honeypot enabled</label>
+            <label>Keep events for <input type="number" name="retention_days" min="7" max="730" required> days</label>
+            <p class="tw-note">Lowering this deletes older events the next time cleanup runs. Changes reach every server within a minute.</p>
+            <div class="tw-form__row">
+              <button type="submit" class="tw-btn tw-btn--solid">Save</button>
+              <button type="button" class="tw-btn" id="a-prune">Delete expired events now</button>
+            </div>
+          </form>
+        </section>
+        <section class="tw-card" aria-labelledby="a-h-usage">
+          <div class="tw-card__head"><h3 id="a-h-usage">Database usage</h3></div>
+          <dl class="tw-facts" id="a-usage"></dl>
+        </section>
+        <section class="tw-card" aria-labelledby="a-h-days">
+          <div class="tw-card__head"><h3 id="a-h-days">Last 14 days</h3></div>
+          <div id="a-days"></div>
+        </section>
+        <section class="tw-card" aria-labelledby="a-h-errors">
+          <div class="tw-card__head"><h3 id="a-h-errors">Logging errors</h3></div>
+          <div id="a-errors"></div>
+        </section>
+        <section class="tw-card tw-card--full" aria-labelledby="a-h-rules">
+          <div class="tw-card__head"><div><h3 id="a-h-rules">Detection rules</h3><p>The first match wins. A disabled rule lets its paths through to the normal site.</p></div></div>
+          <div id="a-rules"></div>
+        </section>
+        <section class="tw-card tw-card--full" aria-labelledby="a-h-events">
+          <div class="tw-card__head">
+            <h3 id="a-h-events">Events</h3>
+            <a class="tw-btn" id="a-export" href="#">Export CSV</a>
+          </div>
+          <form id="a-filters" class="tw-filters tw-filters--plain">
+            <input type="search" name="q" placeholder="Path, user agent or source" aria-label="Search events" maxlength="80">
+            <select name="category" aria-label="Category"><option value="">All categories</option></select>
+            <select name="interaction" aria-label="Response"><option value="">All responses</option><option value="decoy_served">Decoy served</option><option value="inert_response">Logged only</option></select>
+            <label>From <input type="date" name="from"></label>
+            <label>To <input type="date" name="to"></label>
+            <button type="submit" class="tw-btn">Search</button>
+          </form>
+          <div id="a-events"></div>
+          <button type="button" class="tw-btn" id="a-more" hidden>Load more</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer__contact">
+        <a href="mailto:Yousef.Eddin123@gmail.com">✉ Yousef.Eddin123@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener">in/ yeddin</a>
+        <a href="tel:17044941541">☎ (704) 494-1541</a>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> <strong>Yousef Eddin</strong> · Built with vanilla HTML &amp; CSS</p>
+    </div>
+  </footer>
+
+  <script src="../../site.js" defer></script>
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

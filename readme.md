@@ -39,11 +39,18 @@
 │   ├── dashboard.css       # Dashboard-specific styles
 │   └── dashboard.js        # Data pipeline + SVG chart rendering
 │
-└── tft-team-search/
-    ├── index.html
-    ├── styles.css          # TFT-specific styles
-    └── app.js
+├── tft-team-search/
+│   ├── index.html
+│   ├── styles.css          # TFT-specific styles
+│   └── app.js
+│
+├── threatwatch/            # Honeypot dashboard, case study, admin (see HONEYPOT.md)
+├── functions/              # Cloudflare Pages Functions: the honeypot and its API
+├── _routes.json            # Which paths may run Functions. Add new pages here
+└── _headers                # Security headers for /threatwatch/
 ```
+
+**Exception:** `/threatwatch/` and its admin page are dark. `threatwatch.css` re-values the tokens on `body.tw` instead of `:root`, so no other page is affected.
 
 **Rule:** Every sub-page loads `../styles.css` (or `../../styles.css`) first, then its own page-specific CSS. Never redefine design tokens in a sub-page stylesheet — override them if absolutely necessary, but this should be rare.
 

@@ -1,0 +1,42 @@
+{
+  "source": "Cloudflare analytics, top paths export",
+  "windows": [
+    {
+      "from": "2026-12-01T17:11:00Z",
+      "to": "2026-12-02T17:11:00Z",
+      "paths_listed": 150,
+      "total": 860,
+      "listed": 446,
+      "suspicious": 345,
+      "unlisted": 414,
+      "categories": {
+        "environment_file": 255,
+        "admin_endpoint": 26,
+        "infrastructure": 35,
+        "credential_harvesting": 22,
+        "sensitive_file": 5,
+        "configuration_file": 2
+      }
+    },
+    {
+      "from": "2026-12-27T15:56:00Z",
+      "to": "2026-12-28T15:56:00Z",
+      "paths_listed": 150,
+      "total": 422,
+      "listed": 346,
+      "suspicious": 256,
+      "unlisted": 76,
+      "categories": {
+        "environment_file": 7,
+        "wordpress": 38,
+        "php": 170,
+        "admin_endpoint": 3,
+        "configuration_file": 9,
+        "infrastructure": 10,
+        "automated_scanning": 17,
+        "sensitive_file": 1,
+        "credential_harvesting": 1
+      }
+    }
+  ]
+}

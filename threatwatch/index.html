@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ThreatWatch · Yousef Eddin</title>
+  <link rel="icon" type="image/png" href="../Me.png">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="threatwatch.css" />
+  <meta name="description" content="ThreatWatch: a live honeypot on this site, and a dashboard of the automated scans it records." />
+</head>
+<body class="tw">
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand__title">
+          <a href="../index.html" class="brand__link">Yousef Eddin</a>
+        </h1>
+        <p class="brand__tagline">Data Engineer &amp; Analyst</p>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../blog/index.html">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="header-icon" href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21h-4V9z"/></svg>
+        </a>
+        <a class="header-icon" href="mailto:Yousef.Eddin123@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a class="btn btn--sm btn--ghost" href="../Yousef_Résumé.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container tw-main">
+
+    <div class="tw-top">
+      <div>
+        <h2 class="tw-title">ThreatWatch</h2>
+        <p class="tw-lead">Bots scan this site for passwords and API keys that aren't here. I log what they ask for, hand some of them fake credentials, and chart the results.</p>
+        <p class="tw-links"><a href="how-it-works.html">How it works</a> <a href="#about">What these numbers mean</a></p>
+      </div>
+      <div class="tw-top__side">
+        <p id="tw-status" class="tw-status" role="status"><span class="tw-status__dot" aria-hidden="true"></span><span id="tw-status-text">Connecting</span></p>
+        <p id="tw-updated" class="tw-note"></p>
+        <div class="tw-top__actions">
+          <label class="tw-check"><input type="checkbox" id="tw-auto" checked> Auto-refresh</label>
+          <button type="button" class="tw-btn" id="tw-refresh">Refresh</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="tw-filters" aria-label="Dashboard filters">
+      <div class="tw-seg" role="group" aria-label="Date range">
+        <button type="button" data-range="24h" aria-pressed="false">24 hours</button>
+        <button type="button" data-range="7d" aria-pressed="true">7 days</button>
+        <button type="button" data-range="30d" aria-pressed="false">30 days</button>
+        <button type="button" data-range="all" aria-pressed="false">All time</button>
+        <button type="button" data-range="custom" aria-pressed="false">Custom</button>
+      </div>
+      <div id="tw-custom" class="tw-custom" hidden>
+        <label>From <input type="date" id="f-from"></label>
+        <label>To <input type="date" id="f-to"></label>
+      </div>
+      <select id="f-category" aria-label="Threat category"><option value="">All categories</option></select>
+      <select id="f-endpoint" aria-label="Endpoint"><option value="">All endpoints</option></select>
+      <select id="f-country" aria-label="Country"><option value="">All countries</option></select>
+      <button type="button" class="tw-btn tw-btn--quiet" id="f-reset" hidden>Clear filters</button>
+    </form>
+
+    <div id="tw-notices" aria-live="polite"></div>
+
+    <div id="tw-skeleton" class="tw-skeleton" role="status">
+      <span class="visually-hidden">Loading dashboard</span>
+      <div></div><div></div><div></div><div></div>
+    </div>
+
+    <div id="tw-empty" class="tw-empty" hidden></div>
+
+    <div id="tw-body" hidden>
+      <section class="tw-kpis" aria-label="Key numbers">
+        <div class="tw-kpi tw-kpi--hero">
+          <p class="tw-kpi__label">Suspicious requests</p>
+          <p class="tw-kpi__value" id="k-total">0</p>
+          <p class="tw-kpi__note" id="k-range"></p>
+        </div>
+        <div class="tw-kpi-grid">
+          <div class="tw-kpi">
+            <p class="tw-kpi__label">Honeypot interactions</p>
+            <p class="tw-kpi__value" id="k-decoys">0</p>
+            <p class="tw-kpi__note" id="k-decoys-note"></p>
+          </div>
+          <div class="tw-kpi">
+            <p class="tw-kpi__label">Unique sources</p>
+            <p class="tw-kpi__value" id="k-sources">0</p>
+            <p class="tw-kpi__note">Hashed addresses, not people</p>
+          </div>
+          <div class="tw-kpi">
+            <p class="tw-kpi__label">Countries</p>
+            <p class="tw-kpi__value" id="k-countries">0</p>
+            <p class="tw-kpi__note">By connecting address</p>
+          </div>
+          <div class="tw-kpi">
+            <p class="tw-kpi__label">Average per day</p>
+            <p class="tw-kpi__value" id="k-avg">0</p>
+            <p class="tw-kpi__note">Across this period</p>
+          </div>
+          <div class="tw-kpi">
+            <p class="tw-kpi__label">Past 24 hours</p>
+            <p class="tw-kpi__value" id="k-24h">0</p>
+            <p class="tw-kpi__note">Ignores the date filter</p>
+          </div>
+          <div class="tw-kpi">
+            <p class="tw-kpi__label">Past 7 days</p>
+            <p class="tw-kpi__value" id="k-7d">0</p>
+            <p class="tw-kpi__note">Ignores the date filter</p>
+          </div>
+          <div class="tw-kpi">
+            <p class="tw-kpi__label">Past 30 days</p>
+            <p class="tw-kpi__value" id="k-30d">0</p>
+            <p class="tw-kpi__note">Ignores the date filter</p>
+          </div>
+        </div>
+        <div class="tw-kpi tw-kpi--text">
+          <p class="tw-kpi__label">Most targeted endpoint</p>
+          <p class="tw-kpi__value tw-mono" id="k-endpoint"></p>
+          <p class="tw-kpi__note" id="k-endpoint-note"></p>
+        </div>
+        <div class="tw-kpi tw-kpi--text">
+          <p class="tw-kpi__label">Most common category</p>
+          <p class="tw-kpi__value" id="k-category"></p>
+          <p class="tw-kpi__note" id="k-category-note"></p>
+        </div>
+      </section>
+
+      <div class="tw-gridlayout">
+        <section class="tw-card tw-card--full" aria-labelledby="h-timeline">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-timeline">Requests over time</h3>
+              <p>Environment file requests are part of the credential-seeking line, which is part of the total.</p>
+            </div>
+            <button type="button" class="tw-btn tw-btn--quiet" data-table="timeline" aria-pressed="false" aria-label="Table view: Requests over time">Table</button>
+          </div>
+          <div id="c-timeline"></div>
+        </section>
+        <section class="tw-card" aria-labelledby="h-categories">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-categories">Threat categories</h3>
+              <p>What was asked for. Select one to filter.</p>
+            </div>
+            <button type="button" class="tw-btn tw-btn--quiet" data-table="categories" aria-pressed="false" aria-label="Table view: Threat categories">Table</button>
+          </div>
+          <div id="c-categories"></div>
+        </section>
+        <section class="tw-card" aria-labelledby="h-endpoints">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-endpoints">Most targeted endpoints</h3>
+              <p>Grouped into patterns. Select one to filter.</p>
+            </div>
+            <button type="button" class="tw-btn tw-btn--quiet" data-table="endpoints" aria-pressed="false" aria-label="Table view: Most targeted endpoints">Table</button>
+          </div>
+          <div id="c-endpoints"></div>
+        </section>
+        <section class="tw-card tw-card--full" aria-labelledby="h-map">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-map">Where requests came from</h3>
+              <p>The country Cloudflare reports for the connecting address. Scanners rent servers and use proxies, so this is not where an operator lives.</p>
+            </div>
+            <button type="button" class="tw-btn tw-btn--quiet" data-table="map" aria-pressed="false" aria-label="Table view: Where requests came from">Table</button>
+          </div>
+          <div class="tw-geo">
+            <div id="c-map"></div>
+            <div>
+              <div id="c-countries"></div>
+              <p class="tw-note" id="tw-unknown"></p>
+            </div>
+          </div>
+        </section>
+        <section class="tw-card tw-card--full" aria-labelledby="h-heatmap">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-heatmap">Hourly and daily pattern</h3>
+              <p>Each cell is one hour of the week, in UTC. Bars show totals for each hour and each weekday.</p>
+            </div>
+            <button type="button" class="tw-btn tw-btn--quiet" data-table="heatmap" aria-pressed="false" aria-label="Table view: Hourly and daily pattern">Table</button>
+          </div>
+          <div id="c-heatmap"></div>
+        </section>
+        <div class="tw-trio">
+        <section class="tw-card" aria-labelledby="h-methods">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-methods">HTTP methods</h3>
+              <p>How the request was made.</p>
+            </div>
+            <button type="button" class="tw-btn tw-btn--quiet" data-table="methods" aria-pressed="false" aria-label="Table view: HTTP methods">Table</button>
+          </div>
+          <div id="c-methods"></div>
+        </section>
+        <section class="tw-card" aria-labelledby="h-agents">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-agents">Client type</h3>
+              <p>What the user agent claims. It is easy to fake.</p>
+            </div>
+            <button type="button" class="tw-btn tw-btn--quiet" data-table="agents" aria-pressed="false" aria-label="Table view: Client type">Table</button>
+          </div>
+          <div id="c-agents"></div>
+        </section>
+        <section class="tw-card" aria-labelledby="h-repeat">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-repeat">Repeat activity</h3>
+              <p>Sources grouped by how many requests each one sent.</p>
+            </div>
+            <button type="button" class="tw-btn tw-btn--quiet" data-table="repeat" aria-pressed="false" aria-label="Table view: Repeat activity">Table</button>
+          </div>
+          <div id="c-repeat"></div>
+        </section>
+        </div>
+        <section class="tw-card tw-card--full" aria-labelledby="h-feed">
+          <div class="tw-card__head">
+            <div>
+              <h3 id="h-feed">Recent activity</h3>
+              <p>The latest 25 events, a few minutes behind. Text after the category is my inference, not something the request proves.</p>
+            </div>
+          </div>
+          <ol class="tw-feed" id="tw-feed"></ol>
+        </section>
+      </div>
+    </div>
+
+    <section class="tw-card tw-baseline" id="baseline" aria-labelledby="h-baseline">
+      <div class="tw-card__head">
+        <div>
+          <h3 id="h-baseline">Before the honeypot</h3>
+          <p>Two days of Cloudflare analytics from before launch, run through the same rules. These are page-analytics counts, not honeypot events, and no number above includes them.</p>
+        </div>
+      </div>
+      <div class="tw-baseline__grid" id="tw-baseline"></div>
+    </section>
+
+    <section class="tw-about" id="about" aria-labelledby="h-about">
+      <div>
+        <h3 id="h-about">What these numbers mean</h3>
+        <p>Every event is a request for something this site has never had. A request is not a breach: nothing here was compromised, and the credentials handed out are fake.</p>
+        <p>One source is one hashed network address. A single operator can use hundreds, and several can share one, so sources are not people.</p>
+        <p>Raw paths, user agents and source hashes stay private. Paths are shown as patterns because a stranger writes them and I would rather not publish whatever they typed.</p>
+      </div>
+      <div>
+        <h3>Category guide</h3>
+        <dl class="tw-glossary" id="tw-glossary"></dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer__contact">
+        <a href="mailto:Yousef.Eddin123@gmail.com">✉ Yousef.Eddin123@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yeddin/" target="_blank" rel="noopener">in/ yeddin</a>
+        <a href="tel:17044941541">☎ (704) 494-1541</a>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> <strong>Yousef Eddin</strong> · Built with vanilla HTML &amp; CSS</p>
+    </div>
+  </footer>
+
+  <script src="../site.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

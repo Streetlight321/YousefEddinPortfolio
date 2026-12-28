@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/",
+    "/index",
+    "/index.html",
+    "/projects",
+    "/projects.html",
+    "/styles.css",
+    "/site.js",
+    "/favicon.ico",
+    "/robots.txt",
+    "/readme.md",
+    "/HONEYPOT.md",
+    "/*.gif",
+    "/*.png",
+    "/*.jpg",
+    "/*.svg",
+    "/*.pdf",
+    "/blog/",
+    "/blog/index.html",
+    "/blog/blog.css",
+    "/blog/posts/*",
+    "/Center360_Demos/*",
+    "/email-sig/*",
+    "/energy-dashboard/*",
+    "/firefighting/*",
+    "/gym-dashboard/*",
+    "/tft-team-search/*",
+    "/threatwatch/*"
+  ]
+}
